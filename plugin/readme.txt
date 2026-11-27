@@ -3,7 +3,7 @@ Contributors: jgorres
 Tags: svg, enable-media-replace, safe-svg, mime, compatibility
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.1.3
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,10 @@ No. The plugin can be deactivated and removed without leftovers (no postmeta, no
 
 == Changelog ==
 
+= 1.2.0 =
+* Adds a friendly, dismissible request for a review on WordPress.org, shown to administrators on the dashboard and the plugin list once the plugin has been active for 14 days, and only while Safe SVG is active. Each administrator decides separately: rate, remind later or never show again. No data is sent.
+* New `uninstall.php`: deleting the plugin removes the data of the review request.
+
 = 1.1.3 =
 * Plugin header: `Plugin URI` links to the source code repository on GitHub; `Tested up to` is declared in the readme only. No code changes.
 
@@ -79,6 +83,9 @@ No. The plugin can be deactivated and removed without leftovers (no postmeta, no
 * Registers the `upload_mimes` and `wp_check_filetype_and_ext` filters globally, gated by an active-Safe-SVG check.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a dismissible review request for administrators; the SVG fix itself is unchanged.
 
 = 1.1.2 =
 Metadata-only update: `Tested up to` raised to WordPress 7.1. No functional changes.

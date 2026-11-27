@@ -50,10 +50,12 @@ check_version() {
 	echo "  ok  ${label}"
 }
 
-# The plugin defines no version constant and ships no .pot (it has no
-# translatable strings of its own), so only the readme has to agree.
+# The plugin defines no version constant, so the readme and the .pot (shipped
+# since 1.2.0 for the strings of the review notice) have to agree.
 check_version "readme.txt Stable tag" \
 	"$(sed -n 's/^Stable tag:[[:space:]]*\([0-9.]*\).*/\1/p' "${PLUGIN_DIR}/readme.txt")"
+check_version "languages/${SLUG}.pot" \
+	"$(sed -n 's/^"Project-Id-Version: Compatibility Fix for Safe SVG \([0-9.]*\)\\n"/\1/p' "${PLUGIN_DIR}/languages/${SLUG}.pot")"
 
 # --------------------------------------------------
 # 2. Export without the files from .distignore.

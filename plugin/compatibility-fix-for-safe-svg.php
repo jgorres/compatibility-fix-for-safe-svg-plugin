@@ -3,7 +3,7 @@
  * Plugin Name:       Compatibility Fix for Safe SVG
  * Plugin URI:        https://github.com/jgorres/compatibility-fix-for-safe-svg-plugin
  * Description:       Fixes a conflict between "Safe SVG" and "Enable Media Replace" that prevents replacing existing media items with SVG files. Registers the required MIME-type filters globally, but only when Safe SVG is active, so that no unsanitized SVG upload path is opened.
- * Version:           1.1.3
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Jörn Gorres
@@ -111,3 +111,45 @@ add_filter(
 	10,
 	4
 );
+
+/*
+ * Review notice (shared module): asks administrators for a review on
+ * WordPress.org once the plugin has been active for 14 days. The plugin has
+ * no admin page of its own, so the notice appears on the dashboard and the
+ * plugin list only, and only while Safe SVG is active: without Safe SVG the
+ * plugin does nothing, so there is nothing to review.
+ *
+ * The file_exists() check keeps a partial deployment from fataling the site.
+ */
+$compatibility_fix_for_safe_svg_review_notice_file = plugin_dir_path( __FILE__ ) . 'includes/class-compatibility-fix-for-safe-svg-review-notice.php';
+if ( file_exists( $compatibility_fix_for_safe_svg_review_notice_file ) ) {
+	require_once $compatibility_fix_for_safe_svg_review_notice_file;
+}
+
+if ( class_exists( 'Compatibility_Fix_For_Safe_SVG_Review_Notice' ) ) {
+	Compatibility_Fix_For_Safe_SVG_Review_Notice::init(
+		array(
+			'name'      => 'Compatibility Fix for Safe SVG',
+			'screens'   => array(),
+			'is_in_use' => 'compatibility_fix_for_safe_svg_is_active',
+		)
+	);
+}
+
+/**
+ * Runs on plugin activation.
+ *
+ * Stores the installation timestamp the review notice counts its waiting
+ * period from. An existing timestamp is kept, so deactivating and
+ * reactivating the plugin does not restart the period. Sites that update
+ * from an earlier version never run this hook; for them the class sets the
+ * timestamp on the first admin request.
+ *
+ * @return void
+ */
+function compatibility_fix_for_safe_svg_activate(): void {
+	if ( class_exists( 'Compatibility_Fix_For_Safe_SVG_Review_Notice' ) ) {
+		Compatibility_Fix_For_Safe_SVG_Review_Notice::activate();
+	}
+}
+register_activation_hook( __FILE__, 'compatibility_fix_for_safe_svg_activate' );
