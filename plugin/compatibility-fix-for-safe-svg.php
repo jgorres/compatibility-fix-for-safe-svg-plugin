@@ -143,7 +143,8 @@ if ( class_exists( 'Compatibility_Fix_For_Safe_SVG_Review_Notice' ) ) {
  * period from. An existing timestamp is kept, so deactivating and
  * reactivating the plugin does not restart the period. Sites that update
  * from an earlier version never run this hook; for them the class sets the
- * timestamp on the first admin request.
+ * timestamp when an administrator first opens the dashboard or the plugin
+ * list after the update.
  *
  * @return void
  */
