@@ -2,7 +2,7 @@
 Contributors: jgorres
 Tags: svg, enable-media-replace, safe-svg, mime, compatibility
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPL v2 or later
